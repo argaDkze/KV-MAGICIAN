@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="author" content="asapdev" />
+    <meta name="description" content="Chatlog Magician for LS-RP" />
+    <title>Chatlog Magician</title>
+
+    <meta
+      name="keywords"
+      content="korvag, LS-RP, SA-MP, chatlog magician, chatlog, magician"
+    />
+
+    <link rel="stylesheet" href="css/boostrap.css" crossorigin="anonymous" />
+    <link href="css/sp-style.css" rel="stylesheet" />
+    <link href="css/app.css" rel="stylesheet" />
+    <link rel="icon" href="favicon.png" />
+  </head>
+
+  <body>
+    <div class="page-wrapper">
+      <header class="app-header">
+        <div class="brand">
+          <span class="brand-badge">KV</span>
+          <h1 class="brand-title">KorVag Chatlog Magician</h1>
+        </div>
+        <p class="brand-subtitle">
+          Format and export roleplay chatlogs into clean transparent PNGs.
+          <a
+            href="https://discord.com/users/688551803654373415"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="usage-link"
+            >Contact Creator (Discord) &rarr;</a
+          >
+        </p>
+      </header>
+
+      <main class="editor-card">
+        <div class="row name">
+          <div class="col-xs-12">
+            <input type="hidden" class="form-control" id="name" />
+          </div>
+        </div>
+
+        <div class="clog_settings">
+          <div class="settings-group">
+            <div class="control-item" id="bal">
+              <label for="font-label">Font Size</label>
+              <div class="input-with-unit">
+                <input
+                  name="font-label"
+                  id="font-label"
+                  type="number"
+                  min="10"
+                  max="64"
+                  value="12"
+                />
+                <span class="unit">px</span>
+              </div>
+            </div>
+
+            <div class="control-item" id="jobb">
+              <label for="color-picker">Accent Color</label>
+              <input type="text" id="color-picker" class="color-picker-input" />
+            </div>
+          </div>
+
+          <button
+            id="downloadOutputTransparent"
+            class="btn-download"
+            type="button"
+          >
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>Download PNG</span>
+          </button>
+        </div>
+
+        <div class="textarea-container">
+          <div class="logo-overlay" aria-hidden="true">
+            <img src="korvag.png" alt="Logo Left" class="logo-img logo-side" />
+            <img src="korvag.png" alt="Logo Center" class="logo-img logo-center" />
+            <img src="korvag.png" alt="Logo Right" class="logo-img logo-side" />
+          </div>
+          <textarea
+            class="form-control textarea-input"
+            rows="14"
+            placeholder="Paste your SA-MP / LS-RP chatlog here..."
+          ></textarea>
+        </div>
+      </main>
+
+      <section class="preview-section">
+        <div class="preview-header">
+          <span class="preview-label">Live Output Preview</span>
+        </div>
+        <div class="preview-canvas">
+          <div class="output" id="output"></div>
+        </div>
+      </section>
+    </div>
+    <script src="js/download-img.js"></script>
+    <script src="js/download.js"></script>
+    <script
+      src="js/app.js"
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <script>
+      $(document).ready(function () {
+        $("#downloadOutput").click(function () {
+          //generated").css("background-color", "transparent");
+          domtoimage
+            .toBlob(document.getElementById("output"))
+            .then(function (blob) {
+              window.saveAs(
+                blob,
+                new Date()
+                  .toLocaleString()
+                  .replaceAll(",", "_")
+                  .replaceAll(" ", "_")
+                  .replaceAll("/", "-")
+                  .replace("__", "_")
+                  .replaceAll(":", "-") +
+                  "_" +
+                  "chatlog.png"
+              );
+            })
+            .then(function (blob) {
+              $(".generated").css("background-color", "transparent");
+            });
+        });
+        $("#downloadOutputTransparent").click(function () {
+          $(".generated").css("background-color", "transparent");
+          domtoimage
+            .toBlob(document.getElementById("output"))
+            .then(function (blob) {
+              window.saveAs(
+                blob,
+                new Date()
+                  .toLocaleString()
+                  .replaceAll(",", "_")
+                  .replaceAll(" ", "_")
+                  .replaceAll("/", "-")
+                  .replace("__", "_")
+                  .replaceAll(":", "-") +
+                  "_" +
+                  "chatlog.png"
+              );
+            })
+            .then(function (blob) {
+              $(".generated").css("background-color", "transparent");
+            });
+        });
+      });
+    </script>
+
+    <script src="js/parse-text.js"></script>
+    <script src="js/chat.js"></script>
+    <script src="js/color-picker.js"></script>
+    <script src="js/chatlog-parser.js"></script>
+  </body>
+</html>
