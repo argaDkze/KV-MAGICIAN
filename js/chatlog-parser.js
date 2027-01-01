@@ -12,6 +12,7 @@ $(document).ready(function() {
                 (useRegex(e[t]) ? e[t].slice(10) : e[t].slice(0)) +
                 '</div><div class="clear"></div>'
             );
+        var prevColorClasses = "";
         $(".generated").each(function() {
             var lines = $(this).text().split('\n');
             var formattedLines = [];
@@ -55,6 +56,21 @@ $(document).ready(function() {
 
             formattedText.toLowerCase().startsWith(" ** [") && formattedText.toLowerCase().includes("]") && /\[.*?\]/.test(formattedText) && $(this).addClass("dep");
             formattedText.toLowerCase().startsWith("** [") && formattedText.toLowerCase().includes("]") && /\[.*?\]/.test(formattedText) && $(this).addClass("dep");
+
+            var colorClasses = ["me", "white", "grey", "whisper", "carwhisper", "news", "radio", "dep"];
+            var self = this;
+            var matchedClasses = colorClasses.filter(function(cls) {
+                return $(self).hasClass(cls);
+            });
+
+            if (matchedClasses.length === 0 && formattedText.trim().indexOf("..") === 0 && prevColorClasses) {
+                $(this).addClass(prevColorClasses);
+                matchedClasses = prevColorClasses.split(" ");
+            }
+
+            if (formattedText.trim()) {
+                prevColorClasses = matchedClasses.join(" ");
+            }
 
 
 
