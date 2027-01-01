@@ -135,10 +135,6 @@ html::-webkit-scrollbar-thumb {
     background: transparent !important;
 }
 
-.generated {
-    width: max-content;
-}
-
 #name {
     max-width: 280px;
     text-transform: capitalize
@@ -292,19 +288,25 @@ label {
 
 .output {
     font-family: Arial, sans-serif;
-    line-height: 0;
+    line-height: 1.35;
     -webkit-font-smoothing: none !important;
     font-weight: 700;
     color: #fff;
     text-shadow: -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000;
     letter-spacing: 0;
-    font-size: 12px
+    font-size: 12px;
 }
 
 .generated {
-    background-color: #000;
-    display: inline-block;
-    padding: 8px 0px
+    background-color: transparent;
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    padding: 1px 4px;
+    line-height: 1.35;
+    white-space: normal;
+    word-break: normal;
+    overflow-wrap: break-word;
 }
 
 .me {

@@ -82,34 +82,29 @@ $(document).ready(function() {
             $.jStorage.set("lastCharName", charName),
                 e();
         });
-    var r = $.jStorage.get("lastFontSize"),
-        o = $.jStorage.get("lastLineHeight");
-        r || o ? ($(".output").css({
-                "font-size": $.jStorage.get("lastFontSize") + "px",
-                "line-height": ($.jStorage.get("lastFontSize") - 10) + "px",
-            }),
-            $("#font-label").text(
-                "font size (" + $.jStorage.get("lastFontSize") + "px):"
-            )) :
-        ($.jStorage.set("lastFontSize", "12"),
-        $.jStorage.set("lastLineHeight", ($.jStorage.get("lastFontSize") - 10))),
-        $(".output").css({
-            "font-size": "12px",
-            "line-height": "2px",
-        })
-        
-        $("input[name='font-label']").bind("input propertychange", function() {
-            var newSize = parseInt($(this).val());
-            if (newSize >= 10 && newSize <= 64) {
-                $(".output").css({
-                    "font-size": newSize + "px",
-                    "line-height": (newSize - 10) + "px",
-                });
-                $("#font-label").text("font size (" + newSize + "px):");
-                $.jStorage.set("lastFontSize", newSize);
-                $.jStorage.set("lastLineHeight", newSize);
-            } else {}
-        });
+    var r = parseInt($.jStorage.get("lastFontSize"), 10);
+    if (!r || r < 10 || r > 64) {
+        r = 12;
+        $.jStorage.set("lastFontSize", r);
+    }
+    $.jStorage.set("lastLineHeight", "1.35");
+    $("#font-label").val(r);
+    $(".output").css({
+        "font-size": r + "px",
+        "line-height": "1.35",
+    });
+
+    $("input[name='font-label']").bind("input propertychange", function() {
+        var newSize = parseInt($(this).val(), 10);
+        if (newSize >= 10 && newSize <= 64) {
+            $(".output").css({
+                "font-size": newSize + "px",
+                "line-height": "1.35",
+            });
+            $.jStorage.set("lastFontSize", newSize);
+            $.jStorage.set("lastLineHeight", "1.35");
+        }
+    });
 
 
     $("textarea").bind("input propertychange", function() {
